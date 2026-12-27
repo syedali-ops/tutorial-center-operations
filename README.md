@@ -1,56 +1,52 @@
-# Tutorial Center Operations
+# NextGen Campus — School Operations
 
-How I run day-to-day operations at a small tutorial center: assigning tutors,
-planning tests, checking student notes and giving corrections.
+**Version 0.1.0 · MIT License · early browser-based prototype**
 
-> All examples are fictional. No real student, parent or tutor data is included.
+An open-source school and tuition-center operations project by Syed Ali. It translates a small institute's day-to-day operational workflows into a functional, dependency-free interface.
 
-## Contents
-- [Tutor Assignment](tutor-assignment.md)
-- [Test Paper Planning](test-paper-planning.md)
-- [Notes Checking & Corrections](notes-and-corrections.md)
+> The hosted demo is private; the source is public and can be run locally. All examples are fictional. Do not enter real student records or payment data.
 
-## What this shows
-- Planning and scheduling across classes and subjects
-- Matching the right person to the right task
-- Quality review with clear, documented feedback
-- Tracking results to improve outcomes
-
-## Author
-Syed Ali · Founder, Next Gen Tutorials · [GitHub profile](https://github.com/syedali-ops)
-
-## NextGen Campus — open-source school operations demo (v0.1)
-
-A dependency-free, browser-based prototype for small schools and tuition centers. It turns the sample operations playbook into a usable management interface.
-
-### Run locally
+## Quick start
 
 1. Clone this repository or download it as ZIP.
-2. Open `app/index.html` in a modern browser. No install or API key is needed.
-3. Explore the preloaded fictional data. Settings allows exporting or resetting local demo records.
+2. Open `app/index.html` in a modern browser. No install or API key is required.
+3. Explore the sample records. Settings allows exporting or resetting local demo records.
 
-### Features
+## What works in the prototype
 
-- Admissions pipeline and student profiles
-- Daily attendance and CSV export
-- Monthly fees, payment history and downloadable printable HTML receipts
-- Teacher and class assignments
-- Academic scores, attendance summaries and printable HTML student reports
-- Offline, rule-based help desk (not a live AI chatbot)
+| Module | Capability |
+|---|---|
+| Dashboard | Enrollment, teaching team, current fee totals and daily attendance overview |
+| Admissions | Application tracking and enrollment workflow |
+| Students | Directory, search, class filter and profile editing |
+| Attendance | Date-based attendance and CSV export |
+| Fees | Monthly balances, payment record validation, history and printable receipts |
+| Teachers | Teacher profiles and subject/class assignments |
+| Reports | Academic scores, attendance summary and printable reports |
+| Help desk | Offline rule-based help; not a live AI model |
 
-### Tests
+## Testing
 
-Run `node tests/smoke.cjs` from the repository root (Node.js 18+). The test verifies rendering and selected data operations with a simulated browser environment. Full browser and security testing are still required.
+Run `node tests/smoke.cjs` from the root (Node.js 18+). It checks view rendering, selected data operations, search, attendance persistence and download contents in a simulated browser. Live demo checks also confirmed navigation, search, overpayment validation, downloads and the FAQ response. Full end-to-end and production security testing remain necessary.
 
-### Scope and privacy
+## Existing operations playbook
 
-This is an **early demo**, not a production student information system. All sample records are fictional. Data stays in local browser storage. No real student records, school payment data, credentials, or personally identifying information should be entered. Admin view is a demo, not authentication.
+- [Tutor assignment](tutor-assignment.md)
+- [Test paper planning](test-paper-planning.md)
+- [Notes checking and corrections](notes-and-corrections.md)
 
-### Roadmap
+## Scope and privacy
 
-- Production database, secure authentication and institution-level data isolation
-- Parent portal with restricted access
-- Backups, audit trail, accessible mobile workflows and security testing
-- Contributor documentation and release process
+Data is saved only in the current browser. The administrative interface is not authentication. There is no real payment processing, shared database, account separation or production-grade access control. Do not use this prototype with actual school or student personal data.
 
-Contributions and bug reports are welcome. Please use synthetic examples only. Licensed under the existing MIT license.
+## Roadmap
+
+- Secure authentication, role-based access and institution-level isolation
+- Persistent database and backups
+- Parent portal with restricted access and privacy protections
+- Accessible mobile workflows, detailed testing and security review
+- Real user feedback and documented releases
+
+See [CONTRIBUTING.md](CONTRIBUTING.md), [CHANGELOG.md](CHANGELOG.md) and [LICENSE](LICENSE).
+
+**Author:** Syed Ali · Founder, Next Gen Tutorials · [GitHub profile](https://github.com/syedali-ops)
