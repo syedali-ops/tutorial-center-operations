@@ -1,0 +1,22 @@
+const assert = require('node:assert/strict');
+const vm = require('node:vm');
+const fs = require('node:fs');
+const path = require('node:path');
+const html = fs.readFileSync(process.argv[2] || path.join(__dirname,'../app/index.html'),'utf8');
+const js = html.match(/<script>([\s\S]*?)<\/script>/)[1];
+const nodes = {};
+const storage = new Map();
+const downloads=[];
+const context = vm.createContext({console, Intl, Date, Math, JSON, Blob, URL:{createObjectURL(b){downloads.push(b);return 'blob:demo'},revokeObjectURL(){}},setTimeout:()=>1,clearTimeout(){},window:{},confirm:()=>true,localStorage:{getItem:k=>storage.get(k)||null,setItem:(k,v)=>storage.set(k,v)},document:{querySelector:s=>nodes[s]??= {innerHTML:'',textContent:'',hidden:true,showModal(){},close(){}},addEventListener(){},createElement:()=>({click(){},remove(){}}),body:{append(){}}}});
+vm.runInContext(js,context);
+const run=s=>vm.runInContext(s,context);
+assert.match(nodes['#view'].innerHTML,/Welcome back/);
+for(const page of ['Admissions','Students','Attendance','Fees & receipts','Teachers','Reports','Help desk','Settings']){run('go('+JSON.stringify(page)+')');assert.ok(nodes['#view'].innerHTML.length>100,page)}
+assert.equal(run("paid('NG-101',month())"),2500);
+run("actions['all-present']()");assert.equal(run("Object.keys(db.attendance[today()]).length"),8);assert.ok(storage.size);
+run("actions.receipt('REC-1001')");assert.equal(downloads.length,1);
+run("actions['report-download']('NG-101')");assert.equal(downloads.length,2);
+run("actions['attendance-export']()");assert.equal(downloads.length,3);
+run("go('Students');query='Meera'");assert.match(run('studentTable()'),/Meera Rao/);assert.doesNotMatch(run('studentTable()'),/Kabir Khan/);
+run("actions.reset()");assert.equal(run('db.students.length'),8);
+(async()=>{assert.match(await downloads[0].text(),/Payment receipt/);assert.match(await downloads[1].text(),/Student progress report/);assert.match(await downloads[2].text(),/Present/);console.log('PASS: all 9 views, fee balance, attendance persistence, receipt/report/CSV download content, search and reset.');})().catch(e=>{console.error(e);process.exitCode=1});
